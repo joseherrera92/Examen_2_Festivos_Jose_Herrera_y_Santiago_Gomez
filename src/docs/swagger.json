@@ -1,0 +1,158 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "API Festivos Colombia",
+    "version": "1.0.0",
+    "description": "API REST en Express.js y MongoDB para consultar si una fecha en Colombia es festiva."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Servidor local"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Festivos",
+      "description": "Consulta de fechas festivas en Colombia"
+    }
+  ],
+  "paths": {
+    "/": {
+      "get": {
+        "summary": "Estado básico de la API",
+        "responses": {
+          "200": {
+            "description": "API activa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstadoApi"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/festivos/{fecha}": {
+      "get": {
+        "tags": [
+          "Festivos"
+        ],
+        "summary": "Consultar si una fecha es festiva",
+        "description": "Recibe una fecha en formato YYYY-MM-DD y responde si es festivo en Colombia.",
+        "parameters": [
+          {
+            "name": "fecha",
+            "in": "path",
+            "required": true,
+            "description": "Fecha a consultar en formato YYYY-MM-DD",
+            "schema": {
+              "type": "string",
+              "example": "2026-03-23"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Consulta procesada correctamente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespuestaFestivo"
+                },
+                "examples": {
+                  "festivo": {
+                    "summary": "Fecha festiva",
+                    "value": {
+                      "fecha": "2026-03-23",
+                      "festivo": true,
+                      "nombre": "San José",
+                      "tipo": 2
+                    }
+                  },
+                  "noFestivo": {
+                    "summary": "Fecha no festiva",
+                    "value": {
+                      "fecha": "2026-03-24",
+                      "festivo": false,
+                      "nombre": null
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Fecha inválida",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "mensaje": "Fecha invalida"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EstadoApi": {
+        "type": "object",
+        "properties": {
+          "mensaje": {
+            "type": "string",
+            "example": "API Festivos activa"
+          },
+          "documentacion": {
+            "type": "string",
+            "example": "/api-docs"
+          },
+          "consultaEjemplo": {
+            "type": "string",
+            "example": "/api/festivos/2026-03-23"
+          }
+        }
+      },
+      "RespuestaFestivo": {
+        "type": "object",
+        "properties": {
+          "fecha": {
+            "type": "string",
+            "example": "2026-03-23"
+          },
+          "festivo": {
+            "type": "boolean",
+            "example": true
+          },
+          "nombre": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "San José"
+          },
+          "tipo": {
+            "type": "integer",
+            "example": 2
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "mensaje": {
+            "type": "string",
+            "example": "Fecha invalida"
+          }
+        }
+      }
+    }
+  }
+}
